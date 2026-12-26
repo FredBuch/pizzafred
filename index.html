@@ -6,15 +6,30 @@
 <title>Pizza Fred</title>
 <meta name="description" content="Pizza Fred">
 <style>
+  @font-face { font-family: "Gochi Hand"; src: url(gochi-hand.woff2) format("woff2"); font-display: swap; }
   * { box-sizing: border-box; }
   html { color-scheme: light; }
   html, body { height: 100%; margin: 0; }
-  body { background: #fff; }
-  h1 { height: 100%; margin: 0; padding: 5vmin; }
-  img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  body { background: #fff; color: #000; padding: 5vmin; }
+
+  /* Handy: Text oben links, Logo darunter */
+  main { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 2vmin; }
+  h1 { margin: 0; font: 400 min(17vw, 9vh)/.9 "Gochi Hand", "Comic Sans MS", cursive; }
+  h1 span { display: block; }
+  img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+
+  /* Computer: Text links, Logo in der Mitte */
+  @media (min-aspect-ratio: 5/4) {
+    main { grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto minmax(0, 1fr); gap: 0; align-items: center; }
+    h1 { font-size: min(22vh, calc((100vw - 70vh) / 6)); }
+    img { width: auto; height: 90vh; }
+  }
 </style>
 </head>
 <body>
-  <h1><img src="logo.png" alt="Pizza Fred"></h1>
+  <main>
+    <h1 lang="en"><span>Do </span><span>you </span><span>like </span><span>Pizza?</span></h1>
+    <img src="logo.png" alt="Logo von Pizza Fred: Strichfigur mit Pizzaschieber">
+  </main>
 </body>
 </html>
