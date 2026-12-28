@@ -7,14 +7,20 @@
 <link rel="stylesheet" href="stil.css">
 <style>
   main { min-height: 100%; display: grid; place-content: center; justify-items: center; gap: 5vmin; text-align: center; }
-  img { display: block; height: 38vh; }
+  .figur { display: block; height: 38vh; aspect-ratio: 872 / 1330; }
+  .auge { transform-box: fill-box; transform-origin: center; }
   h1 { margin: 0; font-weight: 400; font-size: min(20vw, 24vh); line-height: .6; }
 </style>
 </head>
 <body>
   <main>
-    <a href="index.html"><img src="logo.png" alt="Zurück zur Startseite von Pizza Fred"></a>
+    <a href="index.html"><svg class="figur" viewBox="0 0 872 1330" role="img" aria-label="Zurück zur Startseite von Pizza Fred">
+      <image href="figur.png" width="872" height="1330"/>
+      <image class="auge" href="auge-links.png" x="396" y="358" width="28" height="32"/>
+      <image class="auge" href="auge-rechts.png" x="432" y="368" width="27" height="30"/>
+    </svg></a>
     <h1>Infos kommen bald</h1>
   </main>
+<script src="blinzeln.js"></script>
 </body>
 </html>
